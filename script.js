@@ -823,6 +823,7 @@ function initCliTerminal() {
                 case 'projects':
                     writeOutput(
                         "Code repositories identified:\n" +
+                        "  - MyClimate  : My Climate Story (NASA Space Apps) [https://github.com/Shafiur0/my-climate-story-2.o]\n" +
                         "  - TenderBldr : Tender Document Package Builder [https://devfest-242-35-792.vercel.app]\n" +
                         "  - AIDoc      : Sympton Analyzer [https://github.com/Shafiur0/AiDoc.s]\n" +
                         "  - Portfolio  : Wiki-Cyberpunk [https://shafiur-rahaman-shafim.vercel.app]\n" +

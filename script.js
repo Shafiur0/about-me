@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initBioGallery();
     initCertificatesLightbox();
     initCertificatesFilter();
+    initBadgesFilter();
     initProjectVideoButtons();
     initVideoSection();
     initMemoriesGallery();
@@ -785,6 +786,7 @@ function initCliTerminal() {
                         "  bio       - Render quick summary biography.\n" +
                         "  skills    - List programming stack and frameworks.\n" +
                         "  projects  - Show active codebase coordinates.\n" +
+                        "  badges    - List verified digital credentials.\n" +
                         "  crew      - List Cortex Crew team roster coordinates.\n" +
                         "  hack      - Execute matrix threat simulation display.\n" +
                         "  clear     - Wipe shell scroll logging history.\n" +
@@ -829,6 +831,15 @@ function initCliTerminal() {
                         "  - Portfolio  : Wiki-Cyberpunk [https://shafiur-rahaman-shafim.vercel.app]\n" +
                         "  - WhisperWall: Confession board [https://whisper-wall-zeta.vercel.app]\n" +
                         "  - FitCheck   : Health track system [https://fitcheck-sand.vercel.app]"
+                    );
+                    break;
+                case 'badges':
+                    writeOutput(
+                        "Verified Digital Badges:\n" +
+                        "  - [Anthropic] Claude Academy: Introduction to Model Context Protocol (Dec 2026)\n" +
+                        "  - [Google]    AI Boost Bites: Your Personal Feedback Agent (Nov 2026)\n" +
+                        "  - [Anthropic] Claude Academy: Building effective human-agent teams (Nov 2026)\n" +
+                        "  - [Anthropic] Claude Academy: Claude Code in action (Nov 2026)"
                     );
                     break;
                 case 'clear':
@@ -1612,6 +1623,34 @@ function initCertificatesFilter() {
                 const cardCategories = (card.getAttribute('data-category') || '').split(' ');
                 
                 if (activeFilter === 'all' || cardCategories.includes(activeFilter)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    });
+}
+
+/* ==========================================================================
+   Verified Digital Badges Issuer Filter
+   ========================================================================== */
+function initBadgesFilter() {
+    const filterBtns = document.querySelectorAll('.badge-filter-btn');
+    const cards = document.querySelectorAll('.badges-grid .verified-badge-card');
+
+    if (filterBtns.length === 0 || cards.length === 0) return;
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const activeFilter = btn.getAttribute('data-filter');
+
+            cards.forEach(card => {
+                const issuers = (card.getAttribute('data-issuer') || '').split(' ');
+                if (activeFilter === 'all' || issuers.includes(activeFilter)) {
                     card.classList.remove('hidden');
                 } else {
                     card.classList.add('hidden');

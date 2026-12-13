@@ -823,8 +823,9 @@ function initCliTerminal() {
                 case 'projects':
                     writeOutput(
                         "Code repositories identified:\n" +
+                        "  - TenderBldr : Tender Document Package Builder [https://devfest-242-35-792.vercel.app]\n" +
                         "  - AIDoc      : Sympton Analyzer [https://github.com/Shafiur0/AiDoc.s]\n" +
-                        "  - Portfolio  : Wiki-Cyberpunk [https://shafiur-rahman-web-portfolio.vercel.app]\n" +
+                        "  - Portfolio  : Wiki-Cyberpunk [https://shafiur-rahaman-shafim.vercel.app]\n" +
                         "  - WhisperWall: Confession board [https://whisper-wall-zeta.vercel.app]\n" +
                         "  - FitCheck   : Health track system [https://fitcheck-sand.vercel.app]"
                     );
@@ -1607,9 +1608,9 @@ function initCertificatesFilter() {
             
             // Loop through all certificate cards
             cards.forEach(card => {
-                const cardCategory = card.getAttribute('data-category');
+                const cardCategories = (card.getAttribute('data-category') || '').split(' ');
                 
-                if (activeFilter === 'all' || cardCategory === activeFilter) {
+                if (activeFilter === 'all' || cardCategories.includes(activeFilter)) {
                     card.classList.remove('hidden');
                 } else {
                     card.classList.add('hidden');

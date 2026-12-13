@@ -1026,13 +1026,30 @@ a:hover {
     flex-grow: 1;
 }
 
+.project-desc code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.08);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
+}
+
 .project-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
     padding-top: 0.8rem;
     gap: 0.5rem;
+}
+
+.project-footer-links {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
 }
 
 .project-repo-link {
@@ -1475,6 +1492,34 @@ a:hover {
     padding: 0.2rem 0.5rem;
     border-radius: 20px;
     margin-top: 1rem;
+}
+
+.cert-project-note {
+    font-size: 0.78rem;
+    color: var(--color-text-secondary);
+    margin-top: 0.55rem;
+}
+
+.cert-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.cert-card-footer .cert-date-badge {
+    margin-top: 0;
+}
+
+.cert-links {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
 }
 
 /* ==========================================================================

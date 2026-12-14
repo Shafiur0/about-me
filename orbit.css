@@ -1,0 +1,121 @@
+/* The reel shares the sculpture's stage, light and motion controls. */
+.sculpture[data-art="photos"] .art-stage {
+  width: min(110%, max(466px, 72svh));
+  margin-top: -4%;
+}
+[data-art="photos"] .art-stage { z-index: 1; }
+[data-art="photos"] .art-stage::before {
+  background: radial-gradient(ellipse at 30% 54%, #009ff938, transparent 44%),
+              radial-gradient(ellipse at 70% 57%, #7734fa52, transparent 44%);
+}
+[data-art="photos"] .art-stage::after { bottom: 13%; height: 4%; filter: blur(18px); }
+[data-art="photos"] .orbits { transform: rotate(9deg) scale(1.02); opacity: .74; }
+.photo-scene, .photo-reel { position: absolute; inset: 0; }
+.photo-scene { pointer-events: none; user-select: none; -webkit-user-select: none; touch-action: pan-y pinch-zoom; }
+.photo-reel { pointer-events: none; transform-style: preserve-3d; perspective: var(--perspective, 960px); cursor: grab; }
+.photo-reel a {
+  pointer-events: auto;
+  position: absolute;
+  top: 14%; left: 24%; width: 52%; height: 68%;
+  border-radius: clamp(12px, 1.4vw, 23px);
+  padding: 2px;
+  background: linear-gradient(126deg, #d5fbff 1%, #45e9ff 13%, #479fff 42%, #929aff 59%, #e291ff 87%, #ffeaff);
+  box-shadow: 0 0 0 1px #d5eaff24, 0 0 14px #759bff45, -8px 0 40px #00b7de26, 10px 4px 52px #a553ff21, 0 18px 38px #03051496;
+  touch-action: pan-y pinch-zoom;
+  cursor: inherit;
+  transition: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+.photo-reel a:not([aria-current]):not([style]) { visibility: hidden; }
+.photo-reel a::before, .photo-reel a::after {
+  position: absolute; content: ''; inset: 2px;
+  border-radius: calc(clamp(12px, 1.4vw, 23px) - 2px);
+  pointer-events: none;
+}
+.photo-reel a::before {
+  box-shadow: inset 0 0 0 4px #080d22c2, inset 0 0 0 5px #cfedff35;
+  background: linear-gradient(140deg, #2cdbff30, transparent 25%, transparent 62%, #9548ff4d),
+              linear-gradient(0deg, #05091eb0, transparent 24%);
+}
+.photo-reel a::after { background: linear-gradient(145deg, #093463, #060b22 48%, #3b155a); opacity: var(--shade, 0); }
+.photo-reel img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; border-radius: calc(clamp(12px, 1.4vw, 23px) - 2px); background: #0c1024; }
+.photo-reel a[href="bio8.jpg"] img { object-position: 58% 50%; }
+.photo-reel a[aria-current] { cursor: zoom-in; }
+.photo-reel a:not([aria-current]):hover { box-shadow: 0 0 18px #71d5ff8a, 0 0 44px #a650ff3b; }
+.photo-reel a .icon { position: absolute; bottom: 5%; right: 7%; width: 20px; height: 20px; color: white; filter: drop-shadow(0 1px 6px #000); opacity: 0; transition: opacity .22s; }
+.photo-reel:not(.dragging) a[aria-current]:is(:hover,:focus-visible) .icon { opacity: 1; }
+.photo-reel.dragging, .photo-reel.dragging a { cursor: grabbing; }
+
+@keyframes hovering {
+  from { transform: translateY(-1%); }
+  to { transform: translateY(1%); }
+}
+.photo-scene .turntable { animation: hovering 6s ease-in-out infinite alternate; }
+.paused .turntable, html:has(dialog[open]) .turntable { animation-play-state: paused; }
+
+/* Glancing reflections and moving points of light on the turntable. */
+.turntable {
+  position: absolute; inset: 73% 0 11%; pointer-events: none;
+  background: radial-gradient(closest-side, #4b71ff3d, transparent 92%);
+}
+.turntable i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid #8c9dff5e; }
+.turntable i:nth-child(2) {
+  inset: 10% 6%; border-color: #7fc7ffc4 #b29affa8 #9879ffc7 #6fefffcb;
+  box-shadow: 0 1px 5px #6b92ff91, inset 0 -1px 7px #4484ff70;
+}
+.turntable i:nth-child(3) { inset: -8% -3%; border: 1px dashed #9aa2ff39; }
+.turntable i::after {
+  content: ''; position: absolute; width: 5px; height: 5px; border-radius: 50%;
+  offset-path: ellipse(50% 50% at 50% 50%); background: #dfffff;
+  box-shadow: 0 0 6px 2px #43e9ff, 0 0 17px 6px #389bff9c;
+  animation: orbit-point 10s linear infinite;
+}
+.turntable i:nth-child(2)::after { box-shadow: 0 0 5px 2px #bc89ff, 0 0 20px 6px #b24dffa6; animation-delay: -6s; }
+.turntable i:nth-child(3)::after { display: none; }
+@keyframes orbit-point { to { offset-distance: 100%; } }
+.paused .turntable i::after { animation-play-state: paused; }
+.art-controls { gap: 8px; z-index: 2; }
+[data-art="photos"] .art-controls { top: calc(50% + min(18.6vw, 280px, max(194px, 29.6svh))); }
+.reel-controls { gap: 10px; }
+.reel-index { display: flex; gap: 6px; align-items: center; }
+.reel-index i { width: 6px; height: 6px; border-radius: 12px; background: var(--outline); transition: width .4s, background-color .4s; }
+.reel-index .active { width: 25px; background: var(--hero-color); box-shadow: 0 0 10px #58bbff50; }
+.art-controls button {
+  display: grid; place-items: center; height: 36px; width: 36px; border: 1px solid var(--outline); border-radius: 50%;
+  color: var(--body); background: var(--wash); transition: color .18s, border-color .18s, background-color .18s;
+}
+.art-controls button .icon { width: 17px; height: 17px; }
+.art-controls .motion .icon { width: 14px; height: 14px; }
+.art-controls button:is(:hover,:focus-visible) { color: var(--accent); border-color: var(--accent); background-color: var(--tint); }
+.reel-controls::after { content: ''; height: 16px; margin: 0 6px 0 4px; width: 1px; background: var(--outline); }
+.art-controls .spin-hint { margin-right: 6px; }
+[data-theme="light"] .photo-reel a { box-shadow: 0 15px 40px #3d4b8f42, 0 0 12px #8665ff5c; }
+[data-theme="light"] .turntable { opacity: .8; }
+@media (min-width: 761px) and (max-width: 1140px) {
+  [data-art="photos"] .art-controls { top: calc(50% + min(19.2vw, max(194px, 29.6svh))); }
+}
+@media (max-width: 760px) {
+  .hero-grid { gap: 12px; padding-top: clamp(16px, 2.8svh, 33px); }
+  .sculpture[data-art="photos"] .art-stage { width: min(98%, 435px, max(330px, 42svh)); margin-top: max(-42px, -9%); }
+  [data-art="photos"] .art-controls { margin-top: max(-28px, -7.5%); }
+  .art-controls button { width: 40px; height: 40px; }
+  .photo-reel a { padding: 1.5px; }
+  .photo-reel a::before { box-shadow: inset 0 0 0 2px #080d22c2, inset 0 0 0 3px #cfedff35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .turntable i::after, .photo-scene .turntable { animation: none; }
+}
+
+/* Stack the two gestures on narrow screens to leave enough room for taps. */
+.spin-hint span { white-space: nowrap; }
+.spin-hint b { font-weight: inherit; }
+.spin-hint b::before { content: ' · '; }
+@media (max-width: 900px) {
+  .art-controls .spin-hint span { display: block; line-height: 1.5; }
+  .spin-hint b { display: block; color: var(--accent); }
+  .spin-hint b::before { content: none; }
+}
+@media (max-width: 350px) {
+  .art-controls .spin-hint { margin-right: 0; font-size: .66rem; }
+}

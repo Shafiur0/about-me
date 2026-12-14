@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 420" fill="none">
+  <defs>
+    <path id="coast" d="M-194 0C-165-70-205-118-133-143S-74-96 3-136 139-112 152-59 213-14 169 64 90 93 47 142 -64 145-91 109-232 94-194 0Z"/>
+    <g id="elevations" stroke="#4ce4c2" stroke-width=".65">
+      <use xlink:href="#coast" transform="rotate(0) scale(0.130)"/>
+      <use xlink:href="#coast" transform="rotate(1.8) scale(0.202)"/>
+      <use xlink:href="#coast" transform="rotate(3.6) scale(0.274)"/>
+      <use xlink:href="#coast" transform="rotate(5.4) scale(0.346)"/>
+      <use xlink:href="#coast" transform="rotate(7.2) scale(0.418)"/>
+      <use xlink:href="#coast" transform="rotate(9) scale(0.490)"/>
+      <use xlink:href="#coast" transform="rotate(10.8) scale(0.562)"/>
+      <use xlink:href="#coast" transform="rotate(12.6) scale(0.634)"/>
+      <use xlink:href="#coast" transform="rotate(14.4) scale(0.706)"/>
+      <use xlink:href="#coast" transform="rotate(16.2) scale(0.778)"/>
+      <use xlink:href="#coast" transform="rotate(18) scale(0.850)"/>
+      <use xlink:href="#coast" transform="rotate(19.8) scale(0.922)"/>
+      <use xlink:href="#coast" transform="rotate(21.6) scale(0.994)"/>
+      <use xlink:href="#coast" transform="rotate(23.400000000000002) scale(1.066)"/>
+      <use xlink:href="#coast" transform="rotate(25.2) scale(1.138)"/>
+      <use xlink:href="#coast" transform="rotate(27) scale(1.210)"/>
+      <use xlink:href="#coast" transform="rotate(28.8) scale(1.282)"/>
+      <use xlink:href="#coast" transform="rotate(30.6) scale(1.354)"/>
+      <use xlink:href="#coast" transform="rotate(32.4) scale(1.426)"/>
+      <use xlink:href="#coast" transform="rotate(34.2) scale(1.498)"/>
+      <use xlink:href="#coast" transform="rotate(36) scale(1.570)"/>
+      <use xlink:href="#coast" transform="rotate(37.800000000000004) scale(1.642)"/>
+      <use xlink:href="#coast" transform="rotate(39.6) scale(1.714)"/>
+    </g>
+    <g id="marker" stroke="#acfff4"><circle r="11" opacity=".42"/><circle r="3.5" fill="#a5ffee"/><path d="M0-16V-8M0 8v8m-16-16h8M8 0h8" stroke-opacity=".8"/></g>
+    <pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle r="1.2" cx="2" cy="2" fill="#acfff4" opacity=".47"/></pattern>
+  </defs>
+  <rect width="840" height="420" fill="url(#dots)"/>
+  <g opacity=".52"><use xlink:href="#elevations" transform="translate(124 290) rotate(-42) scale(.76 1.12)"/><use xlink:href="#elevations" transform="translate(747 52) rotate(-12) scale(1.4 1.05)"/>
+  <use xlink:href="#elevations" transform="translate(530 487) rotate(16) scale(.85 .65)"/></g>
+  <path d="M22 301Q85 156 213 99T528 156 766 279T925 201" stroke="#82fbe4" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <use xlink:href="#marker" x="142" y="143"/><use xlink:href="#marker" x="766" y="279"/>
+</svg>

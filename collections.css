@@ -1,0 +1,133 @@
+/* The five covers lead to the same bookmarkable, filterable collections. */
+.collection-covers {
+  display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(14px,1.5vw,24px);
+}
+.collection-tile {
+  --tone: #35d5ff;
+  --side: clamp(17px,1.86vw,26px);
+  position: relative; isolation: isolate; overflow: hidden; grid-column: span 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 5px;
+  height: clamp(210px,18.3vw,266px); padding: 0 var(--side) var(--side);
+  background: radial-gradient(90% 100% at 50% 18%,color-mix(in srgb,var(--tone) 19%, transparent), transparent), var(--tint);
+  border: 1px solid color-mix(in srgb, var(--tone) 13%,var(--rule)); border-radius: 20px;
+  transition: transform .38s, border-color .38s, box-shadow .38s;
+}
+.collection-tile:nth-child(2) { --tone: #aa7bff; }
+.collection-tile:nth-child(3) { --tone: #668efe; }
+.collection-tile:nth-child(n+4) { grid-column: span 3; --tone: #74bdff; color: #fff; }
+.collection-tile:last-child { --tone: #cb9dff; }
+.collection-tile:is(:hover,:focus-visible) {
+  border-color: color-mix(in srgb,var(--tone) 68%,transparent);
+  box-shadow: 0 9px 34px color-mix(in srgb, var(--tone) 9%,transparent);
+}
+.collection-tile::before, .collection-tile::after {
+  position: absolute; inset: 0; content: ''; z-index: -1; pointer-events: none;
+}
+.collection-tile::before {
+  background-image: radial-gradient(circle, color-mix(in srgb,var(--tone) 24%,transparent) .7px, transparent 1px);
+  background-size: 15px 15px; mask-image: linear-gradient(#000,transparent 80%);
+}
+.collection-tile::after { background: linear-gradient(to top,var(--tint) 9%,transparent 42%); }
+.tile-label { display: flex; align-items: center; gap: 10px; font-size: clamp(1.23rem,1.72vw,1.55rem); line-height: 36px; letter-spacing: -.04em; font-weight: 580; }
+.tile-label small {
+  display: inline-flex; padding: 4px 7px; background: color-mix(in srgb,var(--tone) 12%,transparent);
+  border-radius: 7px; font: 500 .73rem/1.2 var(--mono); letter-spacing: .015em; color: color-mix(in srgb,var(--tone) 68%,white);
+}
+html[data-theme=light] .collection-tile:nth-child(-n+3) small { color: color-mix(in srgb,var(--tone) 35%,black); }
+.collection-tile > .icon {
+  width: 36px; height: 36px; border-radius: 50%; padding: 8px; stroke-width: 1.6;
+  border: 1px solid var(--outline); background: var(--wash); transition: background-color .32s, color .32s;
+}
+.collection-tile:nth-child(n+4) > .icon { border-color: #ffffff52; background-color: #10162b50; }
+.collection-tile:is(:hover,:focus-visible) > .icon { color: #081325; background-color: color-mix(in srgb,var(--tone) 72%,white); }
+.tile-art { position: absolute; inset: 0 0 24%; display: flex; align-items: center; justify-content: center; z-index: -2; pointer-events: none; }
+.papers img, .medals > span, .crew-faces img, .demo-art img, .filmstrip { transition: transform .55s cubic-bezier(.18,.75,.23,1); }
+.papers { perspective: 650px; mask-image: linear-gradient(#000 80%,transparent); }
+.papers img {
+  position: absolute; top: 21%; width: 51%; height: 69%; object-fit: cover; object-position: top; border-radius: 6px;
+  border: 1px solid #dcf6ff73; box-shadow: 0 9px 24px #03091a66; transform-origin: bottom center;
+}
+.papers img:first-child { transform: rotate(-14deg) translateX(-15%); }
+.papers img:nth-child(2) { transform: rotate(14deg) translateX(15%); }
+.papers img:last-child { transform: translateY(-10%) rotateX(-5deg); }
+.medals::before, .medals::after { content: ''; position: absolute; width: 83%; height: 37%; border: 1px solid #a48cff52; border-radius: 50%; transform: rotate(-14deg); }
+.medals::after { transform: rotate(15deg); border-style: dashed; opacity: .7; }
+.medals > span {
+  --metal: linear-gradient(135deg,#fff1c4,#ed9b72 20%,#ffc194 36%,#a4453a 54%,#ffd7c8 77%,#f68c60);
+  display: grid; place-items: center; position: relative; z-index: 1; width: 29%; aspect-ratio: 1; border-radius: 50%;
+  transform: perspective(360px) rotateY(18deg) rotate(-10deg); color: #ffe4c3;
+  background: var(--metal); box-shadow: -3px 2px 0 #af624b,0 10px 18px #0c09254a, 0 0 28px #ff745d2b;
+}
+.medals > span::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; border: 2px solid #512e36; background: linear-gradient(145deg,#a34b34,#482833 70%); box-shadow: inset 0 0 0 2px #ffdaba82; }
+.medals > span:nth-child(2) {
+  --metal: linear-gradient(135deg,#d3ffff,#59cbff 24%,#c9f5ff 35%,#606fea 54%,#ccb8ff 77%,#7c63f3);
+  transform: perspective(360px) rotateY(-19deg) rotate(9deg); margin-left: -3%;
+  box-shadow: 3px 2px 0 #615dc9,0 10px 18px #0c09254a,0 0 30px #978eff56;
+}
+.medals > span:nth-child(2)::before { border-color: #202956; background: linear-gradient(145deg,#4959ba,#19204b 68%); box-shadow: inset 0 0 0 2px #acf4ff80; }
+.medals :is(img,svg) { width: 48%; position: relative; }
+.medals img { filter: invert(1); }
+.crew-faces img {
+  width: 21%; aspect-ratio: 1; object-fit: cover; object-position: 50% 26%; border-radius: 50%; border: 3px solid #1c2642;
+  box-shadow: 0 0 0 1px #85bfff80,0 9px 20px #050c2447;
+}
+.crew-faces img + img { margin-left: -4.8%; }
+.crew-faces img:is(:nth-child(2),:nth-child(4)) { width: 23%; z-index: 1; }
+.crew-faces img:nth-child(3) { width: 26%; z-index: 2; box-shadow: 0 0 0 1px #98e6ff,0 7px 25px #2857ac78; }
+.crew-faces::before { content: ''; position: absolute; inset: 12% 5%; background: url('assets/trajectories.svg') center/cover; z-index: -1; }
+.collection-tile:nth-child(n+4)::after { background: linear-gradient(0deg,#070c1c 0%,#070d21cc 25%,#0b112418 77%); }
+.demo-art { inset: 0; color: #fff; }
+.demo-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.demo-art .icon { position: absolute; top: 38%; translate: 0 -50%; width: 56px; height: 56px; padding: 16px; background: #1a344d9c; border-radius: 50%; border: 1px solid #c6f8ffaf; backdrop-filter: blur(12px); box-shadow: 0 0 26px #51d6ff44; }
+.filmstrip { inset: -24% -13% -40%; display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(3,1fr); gap: 7px; transform: rotate(-11deg); }
+.filmstrip img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 21%; border-radius: 7px; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  html:not(.paused) .collection-tile:hover { transform: translateY(-4px); }
+  html:not(.paused) .collection-tile:hover .papers img:first-child { transform: rotate(-20deg) translateX(-24%); }
+  html:not(.paused) .collection-tile:hover .papers img:nth-child(2) { transform: rotate(20deg) translateX(24%); }
+  html:not(.paused) .collection-tile:hover .papers img:last-child { transform: translateY(-16%); }
+  html:not(.paused) .collection-tile:hover .medals > span:first-child { transform: translate(-9%,-5%) rotate(-14deg); }
+  html:not(.paused) .collection-tile:hover .medals > span:nth-child(2) { transform: translate(9%,-5%) rotate(14deg); }
+  html:not(.paused) .collection-tile:hover .crew-faces img:nth-child(odd) { transform: translateY(-10%); }
+  html:not(.paused) .collection-tile:hover .demo-art img { transform: scale(1.07); }
+  html:not(.paused) .collection-tile:hover .filmstrip { transform: rotate(-8deg) translateY(-7%); }
+}
+.js .collection:not([open]) { display: none; }
+.js .collection[open] { margin-top: 32px; scroll-margin-top: 8px; border-bottom: 0; }
+.js .collection summary { color: var(--ink); }
+.js .collection summary h3 { font-size: clamp(1.5rem,2.6vw,2.3rem); font-weight: 600; }
+.js .collection summary .icon { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--outline); padding: 7px; }
+.js .collection summary:hover .icon { color: var(--accent); border-color: currentColor; }
+.collection-back { display: flex; margin-inline: auto; }
+.collection-back:hover .icon { transform: rotate(180deg) translateY(3px); }
+@media (max-width: 930px) {
+  .collection-tile { height: 195px; --side: 15px; border-radius: 16px; }
+  .tile-label { gap: 7px; font-size: 1.12rem; }
+  .tile-label small { font-size: .69rem; }
+  .collection-tile > .icon { width: 31px; height: 31px; padding: 6px; margin-bottom: 2px; }
+}
+@media (max-width: 760px) {
+  .collection-covers { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .collection-tile, .collection-tile:nth-child(n+4) { grid-column: span 1; }
+  .collection-tile:last-child { grid-column: 1/-1; }
+  .tile-art:not(.demo-art,.filmstrip) { max-width: 310px; margin: auto; }
+  .collection-tile { height: clamp(168px,34vw,217px); }
+}
+@media (max-width: 540px) {
+  .collection-covers { gap: 12px; }
+  .collection-tile { --side: 12px; height: clamp(134px,39vw,175px); }
+  .collection-tile:last-child { height: 145px; }
+  .collection-tile > .icon { display: none; }
+  .tile-label { flex: 1; justify-content: space-between; font-size: clamp(.89rem,3.9vw,1.1rem); line-height: 1.15; gap: 4px; }
+  .tile-label small { padding: 3px 5px; font-size: .65rem; }
+  .collection-tile:last-child .tile-label { justify-content: start; gap: 9px; font-size: 1.1rem; }
+  .collection-tile:last-child > .icon { display: block; position: absolute; bottom: 5px; right: 11px; }
+  .demo-art .icon { width: 42px; height: 42px; padding: 12px; }
+  .papers img { height: auto; top: 27%; }
+  .crew-faces img { border-width: 1px; }
+  .medals > span::before, .medals > span:nth-child(2)::before { border-width: 1px; box-shadow: inset 0 0 0 1px #fff6; }
+}
+@media (max-width: 365px) {
+  .collection-tile { --side: 8px; }
+  .tile-label { font-size: .84rem; }
+}

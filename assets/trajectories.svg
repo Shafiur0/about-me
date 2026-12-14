@@ -1,0 +1,20 @@
+<svg width="800" height="440" viewBox="0 0 800 440" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="spectrum"><stop stop-color="#68e8ff"/><stop offset="1" stop-color="#b686ff"/></linearGradient>
+    <radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".14" stop-color="#a7f8ff"/><stop offset=".32" stop-color="#69ccff" stop-opacity=".55"/><stop offset="1" stop-color="#4fbcff" stop-opacity="0"/></radialGradient>
+    <pattern id="stars" patternUnits="userSpaceOnUse" width="294" height="186">
+      <path stroke="#97bdff" stroke-linecap="round" stroke-width="2" d="M9 12h.1M212 26h.1M52 149h.1M190 91h.1M240 116h.1M107 77h.1M138 165h.1"/>
+      <path stroke="#a1c7ff" stroke-linecap="round" d="M42 43h.1M264 45h.1M77 152h.1M3 111h.1M152 148h.1M230 155h.1M109 129h.1M222 17h.1M235 58h.1M181 142h.1M68 23h.1M272 145h.1M33 165h.1M16 128h.1M72 106h.1M183 72h.1M263 87h.1M213 99h.1M122 13h.1M150 94h.1M102 51h.1M20 93h.1"/>
+      <path d="M96 35h9m-4.5-4.5v9M277 165h6m-3-3v6" stroke="#9eeaff" opacity=".7"/>
+    </pattern>
+  </defs>
+  <g id="sky">
+    <path d="M0 0h800v440H0z" fill="url(#stars)" opacity=".62"/>
+    <g fill="none" stroke="url(#spectrum)" opacity=".4" stroke-width=".9">
+      <ellipse id="ascending" pathLength="1200" cx="472" cy="221" rx="367" ry="120" transform="rotate(-26 472 221)"/>
+      <ellipse cx="472" cy="221" rx="377" ry="130" transform="rotate(-26 472 221)" stroke-dasharray="1 6"/>
+      <ellipse id="descending" pathLength="1200" cx="465" cy="221" rx="348" ry="165" transform="rotate(37 465 221)" opacity=".75"/>
+    </g>
+  </g>
+  <circle cx="142" cy="382" r="12" fill="url(#spark)"/><circle cx="751" cy="69" r="10" fill="url(#spark)"/>
+</svg>

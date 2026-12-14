@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="Explore my work in full-stack development, AI and robotics, from a Bangla climate app to an autonomous firefighting robot.">
   <meta name="twitter:image" content="https://shafiur-rahaman-shafim.vercel.app/assets/portfolio-cover.png">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6.2">
+  <link rel="stylesheet" href="style.css?v=6.3">
   <link rel="stylesheet" href="projects.css?v=5.1">
   <link rel="stylesheet" href="timeline.css?v=5.1">
   <link rel="stylesheet" href="palette.css?v=4.4">
@@ -213,10 +213,19 @@
               <svg class="name-trail" aria-hidden="true" viewBox="0 0 420 62" fill="none">
                 <defs>
                   <linearGradient id="trail-color"><stop stop-color="#26deff" stop-opacity="0"/><stop offset=".37" stop-color="#53d9ff"/><stop offset=".72" stop-color="#9785ff"/><stop offset="1" stop-color="#d480ff" stop-opacity=".14"/></linearGradient>
+                  <radialGradient id="trail-halo">
+                    <stop stop-color="white"/><stop offset=".22" stop-color="currentColor" stop-opacity=".8"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                  </radialGradient>
+                  <path id="name-curve" d="M4 54Q160 24 322 23C396 22 425 28 397 33L320 43" pathLength="100"/>
                 </defs>
-                <path d="M4 54Q160 24 322 23C396 22 425 28 397 33L320 43" pathLength="1" stroke="url(#trail-color)" stroke-width="2.3" stroke-linecap="round"/>
+                <use class="trail-line" href="#name-curve" stroke="url(#trail-color)" stroke-width="2.3" stroke-linecap="round"/>
                 <path d="M136 33Q299 8 393 24" stroke="url(#trail-color)" stroke-width="1" opacity=".7"/>
-                <path class="trail-star" d="M339 6C340 21 342 22 355 23C342 24 340 26 339 40C338 26 336 24 323 23C336 22 338 21 339 6Z" fill="currentColor"/>
+                <use class="trail-streak" href="#name-curve" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <g class="trail-star" transform="translate(339 23)">
+                  <circle r="24" fill="url(#trail-halo)"/>
+                  <path d="M0-17C1-2 3-1 16 0C3 1 1 3 0 17C-1 3-3 1-16 0C-3-1-1-2 0-17Z" fill="var(--ink)"/>
+                </g>
               </svg>
             </span>
           </h1>

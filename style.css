@@ -279,14 +279,36 @@ h1 > .hero-name { padding-left: .624em; }
   .name-initial { font-size: inherit; letter-spacing: inherit; }
   .name-dragon { display: none; }
 }
-.name-trail { position: absolute; width: 109%; left: -1%; bottom: -.175em; color: #7146da; pointer-events: none; }
-[data-theme=dark] .name-trail { color: #ebdfff; filter: drop-shadow(0 0 5px #8576ff8a); }
-.trail-star { transform-box: fill-box; transform-origin: center; }
-@keyframes draw-trail { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes star-arrive { from { opacity: 0; transform: scale(.1) rotate(-90deg); } 65% { opacity: 1; transform: scale(1.3); } }
+.name-trail {
+  --travel: 2.65s cubic-bezier(.36,.08,.62,.94) infinite alternate;
+  --start-light: #007eba; --end-light: #7146da;
+  position: absolute; width: 109%; left: -1%; bottom: -.175em; overflow: visible;
+  color: var(--end-light); pointer-events: none;
+}
+[data-theme=dark] .name-trail {
+  --start-light: #46eaff; --end-light: #c28aff;
+  filter: drop-shadow(0 0 5px #8576ff8a);
+}
+.trail-streak { display: none; }
+.trail-star { filter: drop-shadow(0 0 4px currentColor); }
+@keyframes draw-trail { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes name-star-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+/* Center the 12-unit highlight on the star along the same 100-unit curve. */
+@keyframes streak-travel { from { stroke-dashoffset: 6; } to { stroke-dashoffset: -94; } }
+@keyframes trail-light { from { color: var(--start-light); } to { color: var(--end-light); } }
+@keyframes star-pulse { from { transform: scale(.76); opacity: .78; } to { transform: scale(1.08); opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.paused) .name-trail path[pathLength] { stroke-dasharray: 1; animation: draw-trail 850ms .36s cubic-bezier(.15,.62,.25,1) backwards; }
-  html:not(.paused) .trail-star { animation: star-arrive .57s .77s backwards; }
+  .trail-line { stroke-dasharray: 100; animation: draw-trail 850ms ease-out backwards; }
+  @supports (offset-path: url(#name-curve)) {
+    .name-trail { animation: trail-light var(--travel); }
+    .trail-star {
+      transform: none; offset-path: url(#name-curve); offset-rotate: 0deg;
+      animation: name-star-travel var(--travel);
+    }
+    .trail-star > * { animation: star-pulse .62s ease-in-out infinite alternate; }
+    .trail-streak { display: inline; stroke-dasharray: 12 100; animation: streak-travel var(--travel); }
+  }
+  .paused .name-trail, .paused .name-trail * { animation-play-state: paused; }
 }
 @keyframes spectrum { to { background-position: 100% 50%; filter: hue-rotate(8deg); } }
 .role, .role span { display: flex; align-items: center; }

@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="Explore my work in full-stack development, AI and robotics, from a Bangla climate app to an autonomous firefighting robot.">
   <meta name="twitter:image" content="https://shafiur-rahaman-shafim.vercel.app/assets/portfolio-cover.png">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6.3">
+  <link rel="stylesheet" href="style.css?v=6.4">
   <link rel="stylesheet" href="projects.css?v=5.1">
   <link rel="stylesheet" href="timeline.css?v=5.1">
   <link rel="stylesheet" href="palette.css?v=4.4">
@@ -37,7 +37,7 @@
   <link rel="stylesheet" href="about.css?v=1.2">
   <link rel="stylesheet" href="skills.css?v=4.4">
   <link rel="stylesheet" href="collections.css?v=4.4">
-  <link rel="stylesheet" href="contact.css?v=4.5">
+  <link rel="stylesheet" href="contact.css?v=4.6">
   <script>
     try {
       if (localStorage.getItem('shafim-appearance') === 'light') document.documentElement.dataset.theme = 'light';
@@ -70,7 +70,7 @@
     }
   }
   </script>
-  <script src="script.js?v=5.9" defer></script>
+  <script src="script.js?v=6.0" defer></script>
   <script src="timeline.js?v=5.1" defer></script>
   <script src="palette.js?v=5.7" defer></script>
   <script src="sculpture.js?v=5.3" defer></script>
@@ -1160,13 +1160,58 @@
             <a href="https://www.youtube.com/@SRSdev" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1.2 7a3 3 0 0 1 2.4-2.3C5 4.4 9 4.3 12 4.3s7 0 8.4.4A3 3 0 0 1 22.8 7c.4 1.9.4 8.1 0 10a3 3 0 0 1-2.4 2.3c-1.4.3-5.4.4-8.4.4s-7-.1-8.4-.4A3 3 0 0 1 1.2 17c-.4-1.9-.4-8.1 0-10ZM10 8.6v6.8l5.6-3.4Z"/></svg></a>
           </div>
         </div>
-        <form class="js-only" id="contact-form">
-          <label>Name<input id="form-name" type="text" name="name" placeholder="Your name" autocomplete="name" minlength="2" maxlength="90" required></label>
-          <label>Email<input id="form-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required></label>
-          <label>Message<textarea id="form-message" name="message" rows="4" placeholder="Tell me about your idea…" minlength="10" maxlength="1500" required></textarea></label>
+        <form class="js-only" id="contact-form" aria-labelledby="draft-title">
+          <div class="draft-heading">
+            <h3 id="draft-title">New message<span aria-hidden="true">.</span></h3>
+            <svg class="draft-flight" viewBox="0 0 232 94" aria-hidden="true" focusable="false" fill="none">
+              <defs>
+                <linearGradient id="flight-line">
+                  <stop stop-color="#36caff" stop-opacity="0"/><stop offset=".42" stop-color="#489cff"/><stop offset="1" stop-color="#c58aff"/>
+                </linearGradient>
+                <linearGradient id="plane-wing" x1="0" y1=".75" x2="1" y2="0">
+                  <stop stop-color="#3acfff"/><stop offset=".42" stop-color="#b5fbff"/><stop offset="1" stop-color="#fff"/>
+                </linearGradient>
+                <linearGradient id="plane-fold" x1="0" y1="0" x2=".9" y2="1">
+                  <stop stop-color="#56ecff"/><stop offset=".52" stop-color="#6185ff"/><stop offset="1" stop-color="#ca91ff"/>
+                </linearGradient>
+                <path id="draft-route" d="M2 53C42 100 112 61 91 38C71 15 48 90 116 70Q130 66 145 55" pathLength="100"/>
+                <path id="flight-spark" d="M0-7Q.6-.6 6 0Q.6.6 0 7Q-.6.6-6 0Q-.6-.6 0-7"/>
+              </defs>
+              <use href="#draft-route" stroke="url(#flight-line)" stroke-width="1.5" stroke-dasharray="1.7 2.4" stroke-linecap="round"/>
+              <use class="flight-light" href="#draft-route" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              <g fill="currentColor">
+                <use href="#flight-spark" x="120" y="26"/><use href="#flight-spark" transform="translate(212 56) scale(.65)"/>
+                <circle cx="48" cy="43" r="1.4"/><circle cx="195" cy="77" r="1.3"/><circle cx="158" cy="16" r="1"/>
+              </g>
+              <g class="paper-plane" stroke-linejoin="round">
+                <path d="M154 48L160 72L211 15Z" fill="#3157cd"/>
+                <path d="M160 72L164 52L180 57Z" fill="#897aff"/>
+                <path d="M126 39L211 15L154 48Z" fill="url(#plane-wing)" stroke="#aff9ff"/>
+                <path d="M164 52L211 15L185 75Z" fill="url(#plane-fold)" stroke="#a6dcff"/>
+                <path d="M164 52L211 15L160 72Z" fill="#7caaff"/>
+                <path d="M160 72L164 52L211 15" stroke="#d9faff" stroke-width="1.25"/>
+              </g>
+            </svg>
+          </div>
+          <label for="form-name">
+            <span class="field-label"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-1.5a6 6 0 0 1 6-6h3a6 6 0 0 1 6 6V21"/></svg>Name</span>
+            <input id="form-name" type="text" name="name" placeholder="Your name" autocomplete="name" minlength="2" maxlength="90" required>
+          </label>
+          <label for="form-email">
+            <span class="field-label"><svg class="icon" aria-hidden="true"><use href="#email"/></svg>Email</span>
+            <input id="form-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+          </label>
+          <label class="message-field" for="form-message">
+            <span class="field-label">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18 3 21V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H7Z"/><path d="M8 8.5h8M8 12.5h5"/></svg>Message
+              <span class="message-count" aria-hidden="true"></span>
+            </span>
+            <textarea id="form-message" name="message" rows="4" placeholder="Tell me about your idea…" aria-describedby="message-limit" minlength="10" maxlength="1500" required></textarea>
+          </label>
+          <span id="message-limit" class="sr-only">Use 10 to 1,500 characters.</span>
           <div class="form-actions">
-            <button class="button primary" type="submit">Create email draft <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.6l7.5 2.9 2.9 7.5L21 3Zm0 0L10.5 13.5"/></svg></button>
-            <p>Opens in your email app.</p>
+            <button class="button primary" type="submit" aria-describedby="draft-hint">Create email draft <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></button>
+            <p id="draft-hint">Opens in your email app.</p>
           </div>
           <p class="draft-status" role="status"></p>
         </form>

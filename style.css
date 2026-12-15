@@ -488,7 +488,7 @@ h3 { font-size: 1.44rem; letter-spacing: -.045em; font-weight: 600; }
 #contact-form textarea { min-height: 126px; resize: vertical; }
 #contact-form :is(input, textarea):focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 #contact-form :is(input, textarea)::placeholder, .search input::placeholder { color: var(--muted); }
-#contact-form > :nth-child(n+3) { grid-column: 1 / -1; }
+#contact-form > :not(label), #contact-form .message-field { grid-column: 1 / -1; }
 .form-actions { flex-wrap: wrap; gap: 12px 18px; }
 .form-actions p, .draft-status { font-size: .87rem; }
 .draft-status:empty { display: none; }

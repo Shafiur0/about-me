@@ -425,6 +425,14 @@ function setupContact() {
   const result = one('#copy-result');
   const form = one('#contact-form');
   const status = one('.draft-status');
+  const message = form.elements.message;
+  const count = one('.message-count', form);
+  function updateCount() {
+    count.textContent = message.value.length + ' / ' + message.maxLength;
+  }
+  updateCount();
+  message.addEventListener('input', updateCount);
+  window.addEventListener('pageshow', updateCount);
   let timeout;
   button.addEventListener('click', async () => {
     clearTimeout(timeout);
@@ -448,7 +456,7 @@ function setupContact() {
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const { name, message, email: sender } = form.elements;
+    const { name, email: sender } = form.elements;
     if (name.value.trim().length < 2) name.setCustomValidity('Please enter your name.');
     if (message.value.trim().length < 10) message.setCustomValidity('Please write at least 10 characters.');
     if (!form.reportValidity()) return;

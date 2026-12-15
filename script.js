@@ -467,10 +467,55 @@ function setupContact() {
   });
 }
 
+function setupWaveLights(motion, enabled) {
+  const wave = one('.contact-waves');
+  const orb = one('#wave-orb', wave);
+  const layer = one('.contact-sparks', wave);
+  const animations = [];
+  // Undo the wave's non-uniform stretching so every orb stays round.
+  new ResizeObserver(([entry]) => {
+    const { width, height } = entry.contentRect;
+    if (!width || !height) return;
+    const scale = Math.min(1, Math.max(.62, width / 1000));
+    const box = wave.viewBox.baseVal;
+    orb.setAttribute('transform', `scale(${scale * box.width / width} ${scale * box.height / height})`);
+  }).observe(wave);
+
+  for (const path of all('path[id]', wave)) {
+    const length = path.getTotalLength();
+    const start = path.getPointAtLength(0).x;
+    const end = path.getPointAtLength(length).x;
+    // Time by horizontal position so different curve lengths never cause drift.
+    const frames = Array.from({ length: 121 }, (_, i) => {
+      const { x, y } = path.getPointAtLength(length * i / 120);
+      return { offset: (x - start) / (end - start), transform: `translate(${x}px, ${y}px)` };
+    });
+    for (let i = 0; i < 3; i++) {
+      const ball = document.createElementNS(wave.namespaceURI, 'use');
+      ball.setAttribute('href', '#wave-orb');
+      layer.append(ball);
+      const animation = ball.animate(frames, { duration: 12000, iterations: Infinity });
+      animation.currentTime = 850 + i * 4000;
+      animations.push(animation);
+    }
+  }
+  let visible = false;
+  function sync() {
+    const running = visible && !document.hidden && enabled();
+    for (const animation of animations) running ? animation.play() : animation.pause();
+  }
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(wave);
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+  sync();
+}
+
 function setupEffects() {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const pointer = matchMedia('(hover: hover) and (pointer: fine)');
   const enabled = () => motion.matches && !root.classList.contains('paused');
+  setupWaveLights(motion, enabled);
 
   // The first strike starts in CSS. Automatic and manual replays share one guard.
   const brand = one('.brand');

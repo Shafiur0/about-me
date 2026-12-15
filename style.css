@@ -416,6 +416,61 @@ h1 > .hero-name { padding-left: .624em; }
 .location .icon { color: var(--accent); }
 .location time { font: 430 .76rem var(--mono); }
 .location time:not(:empty)::before { content: '·'; margin-right: 7px; }
+
+/* One light sweep across both buttons, then a ripple from GitHub to Dhaka. */
+@keyframes action-sheen {
+  from { transform: translateX(-115%) skewX(-22deg); }
+  18%, to { transform: translateX(185%) skewX(-22deg); }
+}
+@keyframes social-glow {
+  0%, 19%, 100% { opacity: 0; }
+  6% { opacity: 1; }
+}
+@keyframes icon-lift {
+  0%, 16%, 100% { transform: none; }
+  6% { transform: translateY(-2px) scale(1.1); }
+}
+@keyframes pin-pulse {
+  0% { opacity: 0; transform: scale(.65); }
+  4% { opacity: .9; }
+  22%, 100% { opacity: 0; transform: scale(2.25); }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero-actions, .hero-meta { --action-cycle: 6s; }
+  .hero-actions .button { position: relative; isolation: isolate; overflow: hidden; }
+  .hero-actions .button::before {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: 61%; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 48% 3px at 50% 0, white, transparent),
+                radial-gradient(ellipse 48% 3px at 50% 100%, white, transparent),
+                linear-gradient(90deg, transparent 6%, #ffffff12 28%, #fff9 48%, #ffffff24 55%, transparent 90%);
+    animation: action-sheen var(--action-cycle) linear .95s infinite backwards;
+  }
+  .hero-actions .hero-cv::before {
+    animation-delay: 1.65s;
+    background: radial-gradient(ellipse 48% 3px at 50% 0, #93faff, transparent),
+                radial-gradient(ellipse 48% 3px at 50% 100%, #ba9cff, transparent),
+                linear-gradient(90deg, transparent 6%, #aa8bff20 32%, #74eaff55 48%, #61caff13 62%, transparent 90%);
+  }
+  .social-links a { position: relative; --pulse-delay: 2.58s; --glow: #65e8ff; }
+  .social-links a:nth-child(2) { --pulse-delay: 2.86s; --glow: #74bcff; }
+  .social-links a:nth-child(3) { --pulse-delay: 3.14s; --glow: #948dff; }
+  .social-links a:nth-child(4) { --pulse-delay: 3.42s; --glow: #b693ff; }
+  .social-links a::before {
+    content: ''; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    color: var(--glow); border: 1px solid; opacity: 0;
+    box-shadow: 0 0 15px -4px currentColor, inset 0 0 14px -6px currentColor;
+    animation: social-glow var(--action-cycle) ease-in-out var(--pulse-delay) infinite;
+  }
+  .social-links a > * { animation: icon-lift var(--action-cycle) ease-in-out var(--pulse-delay) infinite; }
+  .location .icon { overflow: visible; }
+  .pin-pulse {
+    transform-origin: 12px 10px; stroke-width: 1.2; pointer-events: none;
+    animation: pin-pulse var(--action-cycle) ease-out 3.85s infinite;
+  }
+  .paused :is(.hero-actions .button, .social-links a)::before,
+  .paused .social-links a > *, .paused .pin-pulse { animation-play-state: paused; }
+}
+
 .sculpture { display: grid; place-items: center; position: relative; min-width: 0; align-self: stretch; }
 .art-stage { width: min(108%,max(470px,67svh)); aspect-ratio: 1; position: absolute; margin-top: -7%; isolation: isolate; }
 .art-stage::before { content: ''; position: absolute; z-index: -2; inset: -18%; background: radial-gradient(ellipse at 34% 40%,#0095fa42,transparent 46%),radial-gradient(ellipse at 72% 58%,#7128ec52,transparent 48%); filter: blur(25px); }
@@ -833,7 +888,6 @@ html:has(#viewer[open]) { overflow: hidden; }
   .brand-mark { width: 26px; }
 }
 @media (max-width: 389px) {
-  .header-actions .mode { display: none; }
   .hero-actions .button { padding-inline: 12px; font-size: .84rem; gap: 7px; }
   .hero-meta { gap: 12px; }
   .social-links { gap: 6px; }

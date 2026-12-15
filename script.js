@@ -5,23 +5,6 @@ const one = (selector, scope = document) => scope.querySelector(selector);
 const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
 root.classList.add('js');
 
-function setupTheme() {
-  const button = one('.mode');
-  const color = one('meta[name="theme-color"]');
-  function update() {
-    const dark = root.dataset.theme === 'dark';
-    one('use', button).setAttribute('href', dark ? '#sun' : '#moon');
-    button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-    color.content = getComputedStyle(root).getPropertyValue('--paper').trim();
-  }
-  button.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('shafim-appearance', root.dataset.theme); } catch { /* Use this session only. */ }
-    update();
-  });
-  update();
-}
-
 function setupNavigation() {
   const nav = one('#primary-nav');
   const more = one('.more-nav');
@@ -609,7 +592,6 @@ function setupEffects() {
   if (/Mac|iPhone|iPad/.test(navigator.platform)) one('.command-trigger kbd').textContent = '⌘';
 }
 
-setupTheme();
 setupClock();
 setupBookmarks(setupProjects());
 setupNavigation();

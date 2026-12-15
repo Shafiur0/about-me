@@ -33,12 +33,8 @@
   // Real links let the page's bookmark handler open collections and reveal filtered projects.
   function add(label, href, kind, keywords = '', symbol = 'right') {
     if (!href) return;
-    const action = typeof href === 'function';
-    const link = document.createElement(action ? 'button' : 'a');
-    if (action) {
-      link.type = 'button';
-      link.addEventListener('click', href);
-    } else if (href instanceof HTMLAnchorElement) {
+    const link = document.createElement('a');
+    if (href instanceof HTMLAnchorElement) {
       link.href = href.href;
       link.target = href.target;
       link.rel = href.rel;
@@ -62,8 +58,6 @@
   add('View CV', document.querySelector('a.hero-cv[href]'), 'Action', 'resume résumé pdf Google Drive download', 'up-right');
   const email = document.querySelector('a[href^="mailto:"]')?.getAttribute('href');
   add('Email Shafim', email, 'Action', email, 'email');
-  const mode = document.querySelector('.mode');
-  if (mode) add('Toggle theme', () => mode.click(), 'Action', 'light dark mode appearance', 'sun');
 
   for (const section of document.querySelectorAll('.collection[id]')) {
     const title = section.querySelector('summary h3').textContent.replace(/\s*\d+\s*$/, '');

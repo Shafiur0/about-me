@@ -352,10 +352,30 @@ h1 > .hero-name { padding-left: .624em; }
 .art-stage::before { content: ''; position: absolute; z-index: -2; inset: -18%; background: radial-gradient(ellipse at 34% 40%,#0095fa42,transparent 46%),radial-gradient(ellipse at 72% 58%,#7128ec52,transparent 48%); filter: blur(25px); }
 .art-stage::after { content: ''; position: absolute; bottom: -1%; width: 69%; left: 17%; height: 5%; background: linear-gradient(90deg,#00aaff55,#845eff60); filter: blur(23px); border-radius: 50%; z-index: -1; }
 .orbits { width: 103%; position: absolute; inset: -1.5%; overflow: visible; pointer-events: none; color: #7da5ff; z-index: -1; }
-.orbits ellipse { stroke: currentColor; opacity: .34; stroke-width: .85; fill: none; }
+.orbit-track { stroke: currentColor; opacity: .34; stroke-width: .85; }
 .orbits circle { fill: #abf7ff; filter: drop-shadow(0 0 6px #00c3ff) drop-shadow(0 0 2px #36d3ff); }
-.orbits g + g { color: #c193ff; opacity: .66; }
-.orbits g + g circle { fill: #dac6ff; filter: drop-shadow(0 0 5px #cc5aff); }
+.orbits > g + g { color: #c193ff; }
+.orbits > g + g > .orbit-track { opacity: .23; }
+.orbits > g + g circle { fill: #dac6ff; opacity: .66; filter: drop-shadow(0 0 5px #cc5aff); }
+/* The portrait reel keeps its fixed lights. Each knot track carries three moving stars. */
+[data-art="photos"] .knot-lights, [data-art="sculpture"] .orbits circle { display: none; }
+.knot-lights { color: #56eaff; stroke: currentColor; stroke-linecap: round; --lap: 3.2s linear -.35s infinite; }
+.orbits > g + g .knot-lights { color: #bf8cff; --lap: 3.9s linear -1.6s infinite reverse; }
+[data-theme="light"] .knot-lights { color: #007dcc; }
+[data-theme="light"] .orbits > g + g .knot-lights { color: #7434e5; }
+.knot-tail { --phase: 11px; stroke-dasharray: 11 89; stroke-width: 1.8; opacity: .4; }
+.knot-streak { --phase: 4px; stroke-dasharray: 4 96; stroke-width: 2.7; opacity: .86; }
+.orbits > g + g .knot-lights use { --phase: 0px; }
+.knot-star {
+  stroke: white; stroke-width: 6; stroke-dasharray: .05 99.95;
+  filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 7px currentColor);
+}
+.knot-lights use { stroke-dashoffset: var(--phase, 0px); animation: knot-orbit var(--lap); }
+.paused .knot-lights use { animation-play-state: paused; }
+@keyframes knot-orbit {
+  from { stroke-dashoffset: var(--phase, 0px); }
+  to { stroke-dashoffset: calc(var(--phase, 0px) - 100px); }
+}
 #knot, .poster { width: 100%; height: 100%; display: block; position: absolute; inset: 0; }
 #knot { cursor: grab; touch-action: pan-y pinch-zoom; border-radius: 50%; }
 #knot:active { cursor: grabbing; }

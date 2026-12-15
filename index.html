@@ -29,7 +29,7 @@
   <meta name="twitter:description" content="Explore my work in full-stack development, AI and robotics, from a Bangla climate app to an autonomous firefighting robot.">
   <meta name="twitter:image" content="https://shafiur-rahaman-shafim.vercel.app/assets/portfolio-cover.png">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=6.4">
+  <link rel="stylesheet" href="style.css?v=6.5">
   <link rel="stylesheet" href="projects.css?v=5.1">
   <link rel="stylesheet" href="timeline.css?v=5.1">
   <link rel="stylesheet" href="palette.css?v=4.4">
@@ -256,15 +256,29 @@
         </div>
         <div class="sculpture" data-art="photos" role="group" aria-label="Interactive gallery">
           <div class="art-stage">
-            <svg class="orbits" viewBox="0 0 640 640" aria-hidden="true">
+            <svg class="orbits" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+              <defs>
+                <ellipse id="knot-rising" cx="320" cy="320" rx="354" ry="141" pathLength="300"/>
+                <ellipse id="knot-falling" cx="320" cy="320" rx="335" ry="187" pathLength="300"/>
+              </defs>
               <g transform="rotate(-25 320 320)">
-                <ellipse cx="320" cy="320" rx="354" ry="141"/>
-                <ellipse cx="320" cy="320" rx="368" ry="153" stroke-dasharray="1 6"/>
+                <use class="orbit-track" href="#knot-rising"/>
+                <ellipse class="orbit-track" cx="320" cy="320" rx="368" ry="153" stroke-dasharray="1 6"/>
                 <circle cx="-5" cy="376" r="3"/><circle cx="646" cy="265" r="2.4"/>
+                <g class="knot-lights">
+                  <use class="knot-tail" href="#knot-rising"/>
+                  <use class="knot-streak" href="#knot-rising"/>
+                  <use class="knot-star" href="#knot-rising"/>
+                </g>
               </g>
               <g transform="rotate(40 320 320)">
-                <ellipse cx="320" cy="320" rx="335" ry="187"/>
+                <use class="orbit-track" href="#knot-falling"/>
                 <circle cx="498" cy="478" r="2"/><circle cx="174" cy="152" r="2.5"/>
+                <g class="knot-lights">
+                  <use class="knot-tail" href="#knot-falling"/>
+                  <use class="knot-streak" href="#knot-falling"/>
+                  <use class="knot-star" href="#knot-falling"/>
+                </g>
               </g>
             </svg>
             <img class="poster" hidden src="assets/knot.webp" alt="A polished metallic trefoil knot reflecting blue and violet light" width="845" height="845" loading="lazy">

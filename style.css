@@ -200,9 +200,78 @@ strong { font-weight: 610; color: var(--ink); }
 .hero-copy { position: relative; z-index: 2; }
 .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--accent); font-size: clamp(.81rem,1vw,.94rem); font-weight: 540; letter-spacing: .13em; }
 .eyebrow .icon { width: 1.55em; height: 1.55em; stroke-width: 2.4; filter: drop-shadow(0 0 6px #40ddff70); }
-.eyebrow::after { content: ''; height: 1px; width: 6.3em; background: linear-gradient(90deg, currentColor, transparent); opacity: .66; }
+.prompt, .hero-first { position: relative; }
+.prompt { white-space: nowrap; }
+.prompt > span { display: block; }
+.letter-glints { display: none; }
+.prompt-line { position: relative; height: 1px; width: 6.3em; margin-left: .6em; background: linear-gradient(90deg, currentColor, transparent); }
 h1 { margin: clamp(15px,2vh,24px) 0 0 -.043em; font-size: clamp(2.96rem,5.4vw,5.1rem); font-weight: 615; line-height: 1.06; letter-spacing: -.056em; text-wrap: initial; }
-h1 > span { position: relative; width: fit-content; display: block; color: transparent; background: var(--hero-color) 0 50%/108% 100% no-repeat; background-clip: text; padding: 0 .06em .08em 0; font-size: 1.7em; letter-spacing: -.068em; font-weight: 725; line-height: 1.01; animation: spectrum 6s ease-in-out infinite alternate; }
+h1 > span { display: block; width: fit-content; }
+/* Reserve the full greeting width while the cursor steps through its ten characters. */
+@keyframes type-greeting { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes type-cursor { from { left: 0; } to { left: 100%; } }
+@keyframes blink-cursor { 50% { opacity: .15; } }
+@keyframes prompt-pulse {
+  0% { left: 0; opacity: 0; }
+  3%, 13% { opacity: 1; }
+  19%, 100% { left: 100%; opacity: 0; }
+}
+@keyframes name-sweep {
+  0% { background-position: 85% 50%; }
+  56%, 100% { background-position: 15% 50%; }
+}
+@keyframes letter-sparkle {
+  0% { opacity: 0; transform: rotate(-20deg) scale(.1); }
+  5% { opacity: 1; transform: rotate(0deg) scale(var(--size, 1)); }
+  18%, 100% { opacity: 0; transform: rotate(22deg) scale(.1); }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero-copy { --typing: .74s steps(10) .18s backwards; --intro-cycle: 5s; }
+  .prompt > span { animation: type-greeting var(--typing); }
+  .prompt::after {
+    content: ''; position: absolute; left: 100%; top: 22%; height: 56%; width: .47em;
+    background: currentColor; box-shadow: 0 0 9px #47dcff80;
+    animation: type-cursor var(--typing), blink-cursor 1.12s steps(1) .92s infinite;
+  }
+  .prompt-line::after {
+    content: ''; position: absolute; top: 50%; width: .36em; aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -50%); background: var(--ink); opacity: 0;
+    box-shadow: 0 0 4px 1px currentColor, 0 0 11px 2px currentColor;
+    animation: prompt-pulse var(--intro-cycle) linear .92s infinite;
+  }
+  @supports (background-clip: text) {
+    .hero-first {
+      --ice: #007699; --violet: #6941de;
+      background: linear-gradient(108deg, var(--ink) 44%, var(--violet) 48%, var(--ice) 49.5%,
+        var(--ink) 50%, var(--ice) 50.5%, var(--ink) 56%) 85% 50% / 300% 100% no-repeat;
+      background-clip: text; color: transparent;
+      animation: name-sweep var(--intro-cycle) linear .92s infinite;
+    }
+    [data-theme=dark] .hero-first { --ice: #8eefff; --violet: #c6b7ff; }
+  }
+  /* Match the glints to the letter edges as the highlight passes. */
+  .letter-glints {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+    overflow: visible; pointer-events: none; fill: #fff; color: var(--accent);
+  }
+  .letter-glints use {
+    opacity: 0;
+    filter: drop-shadow(0 0 1px currentColor) drop-shadow(0 0 4px currentColor);
+    animation: letter-sparkle var(--intro-cycle) ease-in-out var(--delay) infinite;
+  }
+  .prompt .letter-glints { --delay: .84s; --size: .56; }
+  .hero-first .letter-glints g:nth-child(1) { --delay: 1.12s; --size: .83; }
+  .hero-first .letter-glints g:nth-child(2) { --delay: 1.69s; }
+  .hero-first .letter-glints g:nth-child(3) { --delay: 2.22s; --size: .66; }
+  .hero-first .letter-glints g:nth-child(4) { --delay: 3s; color: #9975ff; }
+  .hero-first .letter-glints g:nth-child(5) { --delay: 4.15s; --size: .71; }
+  .paused .letter-glints use, .paused .prompt > span, .paused .prompt::after, .paused .prompt-line::after {
+    animation-play-state: paused;
+  }
+  .paused .prompt > span { clip-path: none !important; }
+  .paused .prompt::after { visibility: hidden; }
+}
+.hero-name { position: relative; color: transparent; background: var(--hero-color) 0 50%/108% 100% no-repeat; background-clip: text; padding: 0 .06em .08em 0; font-size: 1.7em; letter-spacing: -.068em; font-weight: 725; line-height: 1.01; animation: spectrum 6s ease-in-out infinite alternate; }
 /* Keep the original letter width and the full name for screen readers. */
 h1 > .hero-name { padding-left: .624em; }
 .name-initial { font-size: 0; letter-spacing: 0; }
@@ -732,7 +801,7 @@ html:has(#viewer[open]) { overflow: hidden; }
   .hero-grid { grid-template-columns: minmax(0,1fr); padding-block: clamp(27px,4.5svh,54px) 28px; gap: 20px; }
   .hero-copy { max-width: 520px; width: 100%; margin-inline: auto; }
   h1 { font-size: min(11.35vw,4.38rem); margin-top: 14px; }
-  h1 > span { font-size: 1.68em; }
+  h1 > .hero-name { font-size: 1.68em; }
   .eyebrow { font-size: .75rem; gap: 10px; }
   .role { font-size: clamp(.86rem,4.2vw,1.32rem); margin-top: 19px; gap: .58em; }
   .role span { gap: .36em; }
